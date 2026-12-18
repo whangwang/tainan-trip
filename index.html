@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b4472b">
+<title>台南三天兩夜｜12/25–27</title>
+<style>
+  :root{
+    --bg:#faf6f0; --card:#ffffff; --ink:#2b2420; --muted:#7a6e66; --line:#ece3d8;
+    --accent:#b4472b; --accent-soft:#f6e3dc; --gold:#c58b2a; --green:#3f7d5a; --blue:#2f6690;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+  a{color:inherit}
+  header.hero{padding:28px 20px 18px;background:linear-gradient(160deg,#b4472b 0%,#d9774f 60%,#e8a75e 100%);color:#fff}
+  .hero .eyebrow{font-size:13px;letter-spacing:.12em;opacity:.85}
+  .hero h1{margin:6px 0 4px;font-size:28px;line-height:1.2}
+  .hero p{margin:0;opacity:.92;font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px;font-size:12px}
+
+  nav.days{position:sticky;top:0;z-index:20;background:rgba(250,246,240,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);overflow-x:auto}
+  nav.days button{flex:1 0 auto;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-width:88px}
+  nav.days button .d{display:block;font-size:11px;color:var(--muted)}
+  nav.days button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  nav.days button.active .d{color:rgba(255,255,255,.8)}
+
+  main{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+  section.day{display:none}
+  section.day.active{display:block}
+  .day-head{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+  .day-head h2{margin:0 0 4px;font-size:20px}
+  .day-head .sub{color:var(--muted);font-size:14px}
+  .day-head .route{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:42px;font-family:inherit}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn svg{width:16px;height:16px;flex:none}
+
+  .timeline{position:relative;padding-left:22px}
+  .timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .stop{position:relative;margin-bottom:14px}
+  .stop .dot{position:absolute;left:-20px;top:20px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .stop.drive .dot{border-color:var(--muted)}
+  .stop.food .dot{border-color:var(--gold)}
+  .stop.sight .dot{border-color:var(--green)}
+  .stop.stay .dot{border-color:var(--blue)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .stop.drive .card{background:transparent;border-style:dashed;box-shadow:none}
+  .meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .time{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .tag.food{background:#fbefd9;color:#8a5a0c}
+  .tag.sight{background:#e2f0e7;color:var(--green)}
+  .tag.stay{background:#e1ecf5;color:var(--blue)}
+  .tag.drive{background:#eee;color:#666}
+  .card h3{margin:6px 0 4px;font-size:18px;line-height:1.3}
+  .desc{margin:0 0 8px;font-size:14px}
+  dl.info{margin:8px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
+  dl.info dt{color:var(--muted);white-space:nowrap}
+  dl.info dd{margin:0}
+  .warn{background:#fff6e5;border:1px solid #f1dcae;color:#7a5410;border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+  .must{font-size:13.5px;margin:6px 0 8px}
+  .must b{color:var(--accent)}
+  .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+  .actions .btn{padding:9px 6px;font-size:13px}
+  .mapwrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:none}
+  .mapwrap.open{display:block}
+  .mapwrap iframe{width:100%;height:220px;border:0;display:block}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0}
+  .panel h2{margin:0 0 10px;font-size:19px}
+  .panel ul{margin:0;padding-left:20px}
+  .panel li{margin:4px 0;font-size:14.5px}
+  .check{list-style:none;padding:0 !important}
+  .check li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .check li:last-child{border-bottom:0}
+  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+
+  .album{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .album figure{margin:0;border-radius:12px;overflow:hidden;background:#eee;position:relative;aspect-ratio:1/1}
+  .album img{width:100%;height:100%;object-fit:cover;display:block}
+  .album figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .placeholder{aspect-ratio:1/1;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:10px;background:#fff}
+  .spots{display:grid;grid-template-columns:1fr;gap:8px}
+  .spots a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+  .spots a span{color:var(--muted);font-size:12px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 30px}
+  @media (min-width:600px){
+    .hero h1{font-size:34px}
+    .album{grid-template-columns:repeat(3,1fr)}
+    .spots{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">ROAD TRIP · 台北 ⇄ 台南</div>
+  <h1>台南三天兩夜</h1>
+  <p>2026/12/25（五）– 12/27（日）· 開車往返 · 住煙波大飯店台南館</p>
+  <div class="chips">
+    <span class="chip">🚗 國3</span>
+    <span class="chip">🏨 煙波台南館 ×2晚</span>
+    <span class="chip">🍸 12/26 20:30 赤崁中藥行</span>
+    <span class="chip">🍽 12/27 18:30 台北明福</span>
+  </div>
+</header>
+
+<nav class="days" id="dayNav"></nav>
+
+<main>
+  <div id="days"></div>
+
+  <div class="panel" id="notes">
+    <h2>⚠️ 出發前要注意</h2>
+    <ul>
+      <li><b>三天都是連假</b>：12/25 是行憲紀念日，跟週末連成三天，南下、北上都會塞。</li>
+      <li><b>第三天最晚 12:15 離開嘉義</b>，留緩衝趕 18:30 的明福。</li>
+      <li><b>阿堂牛肉（安平店）</b>週五只開到 21:00，12/25 是國定假日，前一天打電話確認：<a href="tel:0928470850">0928-470-850</a>。</li>
+      <li><b>頂頭額沙洲</b>沒有停車場，車停路邊，不要開進沙地。帶外套，海邊風大。</li>
+      <li><b>落羽松</b>：12 月底大約是黃轉橘，1 月才會全紅。</li>
+      <li><b>小良田（南美店）</b>週末營業時間沒查到，出發前上 Google 確認。</li>
+      <li><b>赤崁中藥行</b>：車留飯店，搭計程車來回。</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>✅ 必吃清單</h2>
+    <ul class="check" id="mustList"></ul>
+  </div>
+
+  <div class="panel" id="photos">
+    <h2>📸 照片</h2>
+    <p class="desc">每個地點都能直接看 Google 地圖上的照片；旅行結束後，把自己拍的照片放進 <code>photos/</code> 資料夾並登記在 <code>photos.json</code>，就會出現在下面的相簿。</p>
+    <div class="album" id="album"></div>
+    <h3 style="margin:18px 0 8px;font-size:16px">看各地點的 Google 照片</h3>
+    <div class="spots" id="spotLinks"></div>
+  </div>
+</main>
+
+<footer>行程與營業時間整理於 2026/12/19，出發前請再確認。</footer>
+
+<script>
+const ICON = {
+  nav:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>',
+  route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a4 4 0 0 0 0-8H8a4 4 0 0 1 0-8h8"/></svg>'
+};
+
+// q = Google Maps query (name + address)
+const DAYS = [
+ { id:'d1', tab:'Day 1', date:'12/25（五）', title:'南下：彰化 → 虎尾 → 七股 → 安平',
+   sub:'連假第一天，早點上路；看完沙洲夕陽直接去安平吃牛肉湯。',
+   stops:[
+    {t:'10:00', type:'drive', name:'板橋新板特區出發', q:'板橋新板特區', desc:'走國3南下。連假首日車多，中途視情況停服務區。'},
+    {t:'約12:45', type:'food', name:'老担阿璋肉圓', q:'彰化老担阿璋肉圓 彰化市長安街144號', addr:'彰化縣彰化市長安街144號', hours:'09:30–22:00', tel:'04-722-9517',
+      must:'肉圓、龍骨髓湯、金針排骨湯', desc:'彰化車站走路約5分鐘，外皮Q彈的老字號肉圓。', park:'彰化車站後站立體停車場，步行約6分鐘。',
+      alt:'想吃酥皮的可改北門口肉圓（中正路一段494號，約11:00–19:00）。'},
+    {t:'約14:30', type:'sight', name:'虎尾 青埔落羽松秘境', q:'青埔落羽松秘境 雲林縣虎尾鎮青埔2之29號', addr:'雲林縣虎尾鎮青埔2之29號（虎尾鐵橋東側河堤旁）', hours:'開放空間・免費',
+      desc:'私人庭園免費開放，落羽松種在水池裡，倒影很好拍。拍照約30–40分鐘。', warn:'12月底大多是黃～橘色，1月才全紅。請愛護環境、不要亂停車。'},
+    {t:'約16:20', type:'sight', name:'七股 頂頭額沙洲', q:'頂頭額沙洲', addr:'台南市七股區（國聖燈塔旁）', hours:'開放空間・免費',
+      desc:'台版撒哈拉，傍晚的金色沙丘最美。日落約 17:20。', warn:'沒有停車場，靠路邊停；車子不要開進沙地。前方車多就別硬開進去，不好迴轉。'},
+    {t:'約18:15', type:'food', name:'阿堂牛肉專賣 安平店', q:'阿堂牛肉專賣 安平店 台南市安平區安平路412號', addr:'台南市安平區安平路412號', hours:'週二–四、六、日 12:00–23:30｜週五 12:00–21:00｜週一公休', tel:'0928-470-850',
+      must:'牛肉湯、蒜頭牛肉湯、芥蘭炒牛肉', desc:'晚餐。從七股開過來約40分鐘。', warn:'12/25 是國定假日，營業時間可能不同，前一天先打電話確認。'},
+    {t:'約19:15', type:'stay', name:'煙波大飯店台南館 Check-in', q:'煙波大飯店台南館 台南市中西區永福路一段269號', addr:'台南市中西區永福路一段269號',
+      desc:'有地下停車場。走路到林百貨、美術館二館、國華街都很近。'}
+   ]},
+ { id:'d2', tab:'Day 2', date:'12/26（六）', title:'台南市區吃一輪 → 漁光島夕陽 → 赤崁中藥行',
+   sub:'東西很多，兩人分著吃；下午回飯店休息一下。',
+   stops:[
+    {t:'08:00', type:'stay', name:'飯店早餐', q:'煙波大飯店台南館', desc:'吃少一點，今天行程都是吃。'},
+    {t:'10:30', type:'food', name:'富盛號碗粿', q:'富盛號碗粿 台南市中西區民族路三段11號', addr:'台南市中西區民族路三段11號', hours:'07:00–17:00｜週四公休', tel:'06-227-4101',
+      must:'碗粿、魚羹', desc:'國華街口的老店，碗粿裡有火燒蝦、肉塊、蛋黃。'},
+    {t:'11:15', type:'food', name:'王氏魚皮', q:'王氏魚皮 台南市安平區安平路612號', addr:'台南市安平區安平路612號', hours:'04:00–14:00（週末到 15:00）', tel:'06-228-8095',
+      must:'魚皮湯、煎魚肚、肉燥飯', desc:'必比登推介。現場找位子、填單點餐，只收現金。', park:'門口有付費車格，旁邊也有付費停車場。'},
+    {t:'12:00', type:'sight', name:'安平老街散步', q:'安平老街', desc:'消化一下，順逛安平古堡周邊。'},
+    {t:'12:45', type:'food', name:'林家白糖粿／炸雞洋行', q:'林家白糖粿 台南', addr:'白糖粿：友愛街（近國華街）｜炸雞洋行：國華街三段27號', hours:'白糖粿約中午開賣・賣完就收',
+      must:'白糖粿、番薯椪、招牌八兩雞', desc:'白糖粿、番薯椪、芋頭餅任選3個。炸雞洋行就在附近。', extra:{name:'炸雞洋行', q:'炸雞洋行 國華店 台南市中西區國華街3段27號'}},
+    {t:'13:30', type:'food', name:'小良田 綠豆沙牛奶（南美店）', q:'小良田 南美店 台南', addr:'台南美術館附近', hours:'週末營業時間請出發前確認',
+      must:'綠豆沙牛奶', desc:'就在飯店附近，外帶回飯店喝。', warn:'最有名的双生綠豆沙牛奶週末公休，所以改這間。'},
+    {t:'13:45', type:'stay', name:'回飯店休息', q:'煙波大飯店台南館', desc:'睡午覺或去泡三溫暖。'},
+    {t:'15:00', type:'food', name:'阿輝黑輪', q:'阿輝黑輪 台南市南區大林路121號', addr:'台南市南區大林路121號（台南體育場旁）', hours:'10:30–18:45｜週一公休',
+      must:'炸黑輪、關東煮黑輪、大腸包小腸', desc:'鐵皮屋裡的老店，台南人的下午茶。必比登推介。'},
+    {t:'16:15', type:'sight', name:'漁光島', q:'漁光島 台南', addr:'台南市南區漁光路', hours:'開放空間・免費',
+      desc:'海灘、木麻黃林散步，等日落（約 17:20）。'},
+    {t:'18:30', type:'food', name:'晚餐（輕食）', q:'台南 海安路', desc:'飯店附近隨意吃一點，留胃給酒吧。'},
+    {t:'20:30', type:'food', name:'赤崁中藥行 🍸', q:'赤崁中藥行 台南市中西區赤崁街45巷3號', addr:'台南市中西區赤崁街45巷3號', hours:'20:00–02:00（週五六到 03:00）｜週二公休',
+      must:'五行 Shot、草根、四物飲、龍目', desc:'已訂位 20:30。以琴酒為主的中藥行主題 speakeasy。', warn:'車留飯店，搭計程車來回。'}
+   ]},
+ { id:'d3', tab:'Day 3', date:'12/27（日）', title:'北上：嘉義吃一輪 → 台北明福',
+   sub:'週日北上會塞，最晚 12:15 離開嘉義。',
+   stops:[
+    {t:'07:30', type:'stay', name:'飯店早餐', q:'煙波大飯店台南館', desc:'吃輕一點，留胃給嘉義。'},
+    {t:'09:30', type:'drive', name:'退房出發', q:'煙波大飯店台南館', desc:'台南到嘉義約1小時。'},
+    {t:'10:45', type:'food', name:'阿宏師火雞肉飯', q:'阿宏師火雞肉飯 嘉義市東區光華路108號', addr:'嘉義市東區光華路108號', hours:'10:30–20:00｜無公休', tel:'05-223-3467',
+      must:'火雞肉飯、火雞肉片飯、半熟荷包蛋', desc:'油蔥系雞肉飯，肉給得多。'},
+    {t:'11:30', type:'food', name:'四味果汁（涼麵）', q:'涼麵四味果汁 嘉義市西區信義路48號', addr:'嘉義市西區信義路48號', hours:'09:00–19:00｜週三公休', tel:'05-285-1919',
+      must:'美乃滋涼麵＋四味果汁', desc:'1972年開業，四味果汁是鳳梨、木瓜、芭樂、檸檬。'},
+    {t:'12:00', type:'food', name:'源興御香屋 葡萄柚綠茶', q:'源興御香屋 嘉義市西區中山路321號', addr:'嘉義市西區中山路321號', hours:'10:00–22:00', tel:'05-225-3828',
+      must:'葡萄柚綠茶（加兩顆梅子）', desc:'外帶上車喝，可先打電話預訂少排隊。'},
+    {t:'12:15', type:'drive', name:'嘉義出發北上', q:'嘉義市', desc:'走國3，中途可停清水服務區。預估 17:15–17:45 到台北。'},
+    {t:'18:30', type:'food', name:'明福台菜海產', q:'明福台菜海產 台北', addr:'台北市中山區', desc:'和朋友吃飯。'}
+   ]}
+];
+
+const MUST = ['彰化肉圓','落羽松拍照','頂頭額沙洲夕陽','阿堂牛肉湯','碗粿＋魚羹','王氏魚皮＋煎魚肚','白糖粿','炸雞洋行','綠豆沙牛奶','阿輝黑輪','漁光島夕陽','赤崁中藥行調酒','阿宏師火雞肉飯','四味果汁涼麵','御香屋葡萄柚綠茶'];
+
+const enc = encodeURIComponent;
+const searchUrl = q => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
+const navUrl = q => `https://www.google.com/maps/dir/?api=1&destination=${enc(q)}&travelmode=driving`;
+const embedUrl = q => `https://maps.google.com/maps?q=${enc(q)}&z=15&output=embed`;
+const TYPE = {food:'吃',sight:'景點',stay:'住宿',drive:'開車'};
+
+function routeUrl(day){
+  const pts = day.stops.filter(s=>s.type!=='stay' || s===day.stops[day.stops.length-1]).map(s=>s.q);
+  const uniq = pts.filter((p,i)=>pts.indexOf(p)===i);
+  const origin = uniq[0], dest = uniq[uniq.length-1];
+  const way = uniq.slice(1,-1).slice(0,8).join('|');
+  return `https://www.google.com/maps/dir/?api=1&origin=${enc(origin)}&destination=${enc(dest)}${way?`&waypoints=${enc(way)}`:''}&travelmode=driving`;
+}
+
+function stopHTML(s, i, d){
+  const info = [];
+  if(s.addr) info.push(`<dt>地址</dt><dd>${s.addr}</dd>`);
+  if(s.hours) info.push(`<dt>營業</dt><dd>${s.hours}</dd>`);
+  if(s.tel) info.push(`<dt>電話</dt><dd><a href="tel:${s.tel.replace(/-/g,'')}">${s.tel}</a></dd>`);
+  if(s.park) info.push(`<dt>停車</dt><dd>${s.park}</dd>`);
+  const mapId = `m-${d}-${i}`;
+  return `<div class="stop ${s.type}"><span class="dot"></span><div class="card">
+    <div class="meta"><span class="time">${s.t}</span><span class="tag ${s.type}">${TYPE[s.type]}</span></div>
+    <h3>${s.name}</h3>
+    ${s.desc?`<p class="desc">${s.desc}</p>`:''}
+    ${s.must?`<div class="must"><b>必點</b>　${s.must}</div>`:''}
+    ${info.length?`<dl class="info">${info.join('')}</dl>`:''}
+    ${s.alt?`<p class="desc" style="color:var(--muted);font-size:13px">💡 ${s.alt}</p>`:''}
+    ${s.warn?`<div class="warn">⚠️ ${s.warn}</div>`:''}
+    <div class="actions">
+      <a class="btn primary" href="${navUrl(s.q)}" target="_blank" rel="noopener">${ICON.nav}導航</a>
+      <a class="btn" href="${searchUrl(s.q)}" target="_blank" rel="noopener">${ICON.photo}照片</a>
+      <button class="btn" data-map="${mapId}" data-q="${s.q}">${ICON.map}地圖</button>
+    </div>
+    ${s.extra?`<div class="actions" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="btn" href="${navUrl(s.extra.q)}" target="_blank" rel="noopener">${ICON.nav}導航到${s.extra.name}</a><a class="btn" href="${searchUrl(s.extra.q)}" target="_blank" rel="noopener">${ICON.photo}${s.extra.name}</a></div>`:''}
+    <div class="mapwrap" id="${mapId}"></div>
+  </div></div>`;
+}
+
+const nav = document.getElementById('dayNav');
+const wrap = document.getElementById('days');
+DAYS.forEach((day, di)=>{
+  const b = document.createElement('button');
+  b.innerHTML = `${day.tab}<span class="d">${day.date}</span>`;
+  b.onclick = ()=>show(di);
+  nav.appendChild(b);
+  const sec = document.createElement('section');
+  sec.className='day'; sec.id=day.id;
+  sec.innerHTML = `<div class="day-head"><h2>${day.date}</h2><div style="font-weight:600">${day.title}</div><div class="sub">${day.sub}</div>
+    <div class="route"><a class="btn blue" href="${routeUrl(day)}" target="_blank" rel="noopener">${ICON.route}整天路線（Google 地圖）</a></div></div>
+    <div class="timeline">${day.stops.map((s,i)=>stopHTML(s,i,di)).join('')}</div>`;
+  wrap.appendChild(sec);
+});
+
+function show(i){
+  [...nav.children].forEach((b,j)=>b.classList.toggle('active',i===j));
+  [...wrap.children].forEach((s,j)=>s.classList.toggle('active',i===j));
+  try{localStorage.setItem('tn-day',i)}catch(e){}
+  window.scrollTo({top:document.querySelector('header').offsetHeight,behavior:'smooth'});
+}
+// default day: by date, else last viewed
+(function(){
+  const now = new Date(); const ymd = now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+  let idx = 0; if(ymd===20261226) idx=1; else if(ymd===20261227) idx=2;
+  else { try{const v=localStorage.getItem('tn-day'); if(v!==null) idx=+v;}catch(e){} }
+  [...nav.children].forEach((b,j)=>b.classList.toggle('active',idx===j));
+  [...wrap.children].forEach((s,j)=>s.classList.toggle('active',idx===j));
+})();
+
+wrap.addEventListener('click',e=>{
+  const b = e.target.closest('button[data-map]'); if(!b) return;
+  const box = document.getElementById(b.dataset.map);
+  if(!box.dataset.loaded){ box.innerHTML = `<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${embedUrl(b.dataset.q)}"></iframe>`; box.dataset.loaded='1'; }
+  box.classList.toggle('open');
+});
+
+// checklist (saved per browser)
+const ml = document.getElementById('mustList');
+let done = {}; try{done = JSON.parse(localStorage.getItem('tn-must')||'{}')}catch(e){}
+MUST.forEach((m,i)=>{
+  const li = document.createElement('li');
+  li.innerHTML = `<input type="checkbox" id="mu${i}" ${done[m]?'checked':''}><label for="mu${i}">${m}</label>`;
+  li.querySelector('input').onchange = ev=>{ done[m]=ev.target.checked; try{localStorage.setItem('tn-must',JSON.stringify(done))}catch(e){} };
+  ml.appendChild(li);
+});
+
+// spot photo links
+const spots = document.getElementById('spotLinks');
+const seen = new Set();
+DAYS.forEach(d=>d.stops.forEach(s=>{
+  if(s.type==='drive' || seen.has(s.name) || s.name.includes('飯店早餐') || s.name.includes('回飯店') || s.name.includes('輕食')) return;
+  seen.add(s.name);
+  const a = document.createElement('a'); a.href = searchUrl(s.q); a.target='_blank'; a.rel='noopener';
+  a.innerHTML = `${s.name}<span>${d.tab} →</span>`; spots.appendChild(a);
+}));
+
+// album from photos.json: [{"src":"photos/xxx.jpg","caption":"..."}]
+const album = document.getElementById('album');
+fetch('photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>{
+  if(!Array.isArray(list) || !list.length){
+    album.innerHTML = ['旅途照片 1','旅途照片 2','旅途照片 3','旅途照片 4'].map(t=>`<div class="placeholder">${t}<br>（放進 photos/ 後顯示）</div>`).join('');
+    return;
+  }
+  album.innerHTML = list.map(p=>`<figure><a href="${p.src}" target="_blank"><img loading="lazy" src="${p.src}" alt="${p.caption||''}"></a>${p.caption?`<figcaption>${p.caption}</figcaption>`:''}</figure>`).join('');
+});
+</script>
+</body>
+</html>
