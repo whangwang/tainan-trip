@@ -69,11 +69,8 @@
   .warn{background:#fff6e5;border:1px solid #f1dcae;color:#7a5410;border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
   .must{font-size:13.5px;margin:6px 0 8px}
   .must b{color:var(--accent)}
-  .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
   .actions .btn{padding:9px 6px;font-size:13px}
-  .mapwrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:none}
-  .mapwrap.open{display:block}
-  .mapwrap iframe{width:100%;height:220px;border:0;display:block}
 
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0}
   .panel h2{margin:0 0 10px;font-size:19px}
@@ -145,7 +142,7 @@
 
   <div class="panel" id="photos">
     <h2>📸 照片</h2>
-    <p class="desc">每個地點都能直接看 Google 地圖上的照片；旅行結束後，把自己拍的照片放進 <code>photos/</code> 資料夾並登記在 <code>photos.json</code>，就會出現在下面的相簿。</p>
+    <p class="desc">每個地點的「Google 地圖」按鈕都能看照片和評論；旅行結束後，把自己拍的照片放進 <code>photos/</code> 資料夾並登記在 <code>photos.json</code>，就會出現在下面的相簿。</p>
     <div class="album" id="album"></div>
     <h3 style="margin:18px 0 8px;font-size:16px">看各地點的 Google 照片</h3>
     <div class="spots" id="spotLinks"></div>
@@ -229,8 +226,8 @@ const MUST = ['彰化肉圓','落羽松拍照','頂頭額沙洲夕陽','阿堂�
 
 const enc = encodeURIComponent;
 const searchUrl = q => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
-const navUrl = q => `https://www.google.com/maps/dir/?api=1&destination=${enc(q)}&travelmode=driving`;
-const embedUrl = q => `https://maps.google.com/maps?q=${enc(q)}&z=15&output=embed`;
+// 導航：Apple 地圖（開車）；地圖：Google 地圖地點頁（照片、評論、營業時間）
+const navUrl = q => `https://maps.apple.com/?daddr=${enc(q)}&dirflg=d`;
 const TYPE = {food:'吃',sight:'景點',stay:'住宿',drive:'開車'};
 
 function routeUrl(day){
@@ -247,7 +244,6 @@ function stopHTML(s, i, d){
   if(s.hours) info.push(`<dt>營業</dt><dd>${s.hours}</dd>`);
   if(s.tel) info.push(`<dt>電話</dt><dd><a href="tel:${s.tel.replace(/-/g,'')}">${s.tel}</a></dd>`);
   if(s.park) info.push(`<dt>停車</dt><dd>${s.park}</dd>`);
-  const mapId = `m-${d}-${i}`;
   return `<div class="stop ${s.type}"><span class="dot"></span><div class="card">
     <div class="meta"><span class="time">${s.t}</span><span class="tag ${s.type}">${TYPE[s.type]}</span></div>
     <h3>${s.name}</h3>
@@ -257,12 +253,10 @@ function stopHTML(s, i, d){
     ${s.alt?`<p class="desc" style="color:var(--muted);font-size:13px">💡 ${s.alt}</p>`:''}
     ${s.warn?`<div class="warn">⚠️ ${s.warn}</div>`:''}
     <div class="actions">
-      <a class="btn primary" href="${navUrl(s.q)}" target="_blank" rel="noopener">${ICON.nav}導航</a>
-      <a class="btn" href="${searchUrl(s.q)}" target="_blank" rel="noopener">${ICON.photo}照片</a>
-      <button class="btn" data-map="${mapId}" data-q="${s.q}">${ICON.map}地圖</button>
+      <a class="btn primary" href="${navUrl(s.q)}" target="_blank" rel="noopener">${ICON.nav}Apple 導航</a>
+      <a class="btn" href="${searchUrl(s.q)}" target="_blank" rel="noopener">${ICON.map}Google 地圖</a>
     </div>
-    ${s.extra?`<div class="actions" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="btn" href="${navUrl(s.extra.q)}" target="_blank" rel="noopener">${ICON.nav}導航到${s.extra.name}</a><a class="btn" href="${searchUrl(s.extra.q)}" target="_blank" rel="noopener">${ICON.photo}${s.extra.name}</a></div>`:''}
-    <div class="mapwrap" id="${mapId}"></div>
+    ${s.extra?`<div class="actions" style="grid-template-columns:1fr 1fr;margin-top:8px"><a class="btn" href="${navUrl(s.extra.q)}" target="_blank" rel="noopener">${ICON.nav}導航到${s.extra.name}</a><a class="btn" href="${searchUrl(s.extra.q)}" target="_blank" rel="noopener">${ICON.map}${s.extra.name} 地圖</a></div>`:''}
   </div></div>`;
 }
 
@@ -276,7 +270,7 @@ DAYS.forEach((day, di)=>{
   const sec = document.createElement('section');
   sec.className='day'; sec.id=day.id;
   sec.innerHTML = `<div class="day-head"><h2>${day.date}</h2><div style="font-weight:600">${day.title}</div><div class="sub">${day.sub}</div>
-    <div class="route"><a class="btn blue" href="${routeUrl(day)}" target="_blank" rel="noopener">${ICON.route}整天路線（Google 地圖）</a></div></div>
+    <div class="route"><a class="btn blue" href="${routeUrl(day)}" target="_blank" rel="noopener">${ICON.route}整天路線總覽（Google 地圖）</a></div><div class="sub" style="margin-top:6px;font-size:12px">Apple 地圖網址不支援多站路線，所以總覽用 Google；每一站的導航都是 Apple 地圖。</div></div>
     <div class="timeline">${day.stops.map((s,i)=>stopHTML(s,i,di)).join('')}</div>`;
   wrap.appendChild(sec);
 });
@@ -296,12 +290,7 @@ function show(i){
   [...wrap.children].forEach((s,j)=>s.classList.toggle('active',idx===j));
 })();
 
-wrap.addEventListener('click',e=>{
-  const b = e.target.closest('button[data-map]'); if(!b) return;
-  const box = document.getElementById(b.dataset.map);
-  if(!box.dataset.loaded){ box.innerHTML = `<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${embedUrl(b.dataset.q)}"></iframe>`; box.dataset.loaded='1'; }
-  box.classList.toggle('open');
-});
+
 
 // checklist (saved per browser)
 const ml = document.getElementById('mustList');
